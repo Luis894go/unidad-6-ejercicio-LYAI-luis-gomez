@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.maquinaturingfx.MainController"
+            style="-fx-background-color: linear-gradient(to bottom, #eef4ff, #ffffff);">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #2446a8; -fx-padding: 22;">
+            <Label text="Simulador de Máquina de Turing"
+                   style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblDescripcion"
+                   wrapText="true"
+                   style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" alignment="TOP_LEFT">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 18; -fx-border-color: #d8e2ff; -fx-border-radius: 14;">
+                <Label text="Cadena de entrada" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtCadena" promptText="Escribe una cadena, por ejemplo: 1111"
+                           style="-fx-font-size: 14px; -fx-padding: 10;"/>
+
+                <HBox spacing="10">
+                    <Button text="Evaluar" onAction="#evaluarCadena"
+                            style="-fx-background-color: #2c66ff; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 18;"/>
+                    <Button text="Limpiar" onAction="#limpiarCampos"
+                            style="-fx-background-color: #eef3ff; -fx-text-fill: #2446a8; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 18;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblResultado" text="Resultado: " style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="8" style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 18; -fx-border-color: #d8e2ff; -fx-border-radius: 14;">
+                <Label text="Proceso de la simulación" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <TextArea fx:id="txtProceso" editable="false" wrapText="true"
+                          prefHeight="360"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 13px;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
